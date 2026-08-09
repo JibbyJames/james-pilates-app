@@ -1,0 +1,74 @@
+[
+  {
+    "id": "cat-cow",
+    "name": "Cat Cow",
+    "category": "Spine & Core",
+    "description": "Gently mobilize your spine by alternating between arching and rounding your back in rhythm with your breath.",
+    "defaultDuration": 45,
+    "imagePath": "/poses/cat-cow.svg"
+  },
+  {
+    "id": "childs-pose",
+    "name": "Child's Pose",
+    "category": "Back & Hips",
+    "description": "A deeply restorative stretch for your lower back, hips, thighs, and ankles while calming the nervous system.",
+    "defaultDuration": 60,
+    "imagePath": "/poses/childs-pose.svg"
+  },
+  {
+    "id": "kneeling-lunge-left",
+    "name": "Kneeling Lunge Stretch (Left)",
+    "category": "Hip Flexors",
+    "description": "Target the left hip flexor and quad by kneeling with the right foot forward and gently pressing hips forward.",
+    "defaultDuration": 45,
+    "imagePath": "/poses/kneeling-lunge-left.svg"
+  },
+  {
+    "id": "kneeling-lunge-right",
+    "name": "Kneeling Lunge Stretch (Right)",
+    "category": "Hip Flexors",
+    "description": "Target the right hip flexor and quad by kneeling with the left foot forward and gently pressing hips forward.",
+    "defaultDuration": 45,
+    "imagePath": "/poses/kneeling-lunge-right.svg"
+  },
+  {
+    "id": "glute-stretch-left",
+    "name": "Glute Stretch (Left)",
+    "category": "Glutes & Piriformis",
+    "description": "Relieve deep tension in the left glute and piriformis muscles with a figure-four or seated pigeon variation.",
+    "defaultDuration": 45,
+    "imagePath": "/poses/glute-stretch-left.svg"
+  },
+  {
+    "id": "glute-stretch-right",
+    "name": "Glute Stretch (Right)",
+    "category": "Glutes & Piriformis",
+    "description": "Relieve deep tension in the right glute and piriformis muscles with a figure-four or seated pigeon variation.",
+    "defaultDuration": 45,
+    "imagePath": "/poses/glute-stretch-right.svg"
+  },
+  {
+    "id": "seated-butterfly",
+    "name": "Seated Butterfly Stretch",
+    "category": "Groin & Inner Thighs",
+    "description": "Open inner thighs and groin by bringing soles of feet together and lowering knees toward the floor.",
+    "defaultDuration": 45,
+    "imagePath": "/poses/seated-butterfly.svg"
+  },
+  {
+    "id": "downward-dog",
+    "name": "Downward Facing Dog",
+    "category": "Full Body & Shoulders",
+    "description": "Strengthen arms and open hamstrings, calves, and shoulders by pressing hips up into an inverted V position.",
+    "defaultDuration": 45,
+    "imagePath": "/poses/downward-dog.svg"
+  },
+  {
+    "id": "chest-stretch",
+    "name": "Chest Stretch",
+    "category": "Chest & Shoulders",
+    "description": "Open your chest and counter posture slumping by clasping hands behind your back and gently lifting chest upward.",
+    "defaultDuration": 30,
+    "imagePath": "/poses/chest-stretch.svg"
+  }
+]

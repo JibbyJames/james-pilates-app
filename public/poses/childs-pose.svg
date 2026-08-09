@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <rect width="400" height="300" rx="20" fill="#F4F6F4"/>
+  
+  <!-- Ground line -->
+  <line x1="40" y1="230" x2="360" y2="230" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+  
+  <!-- Torso & hips resting back -->
+  <path d="M 100 220 Q 150 180 230 200 Q 270 210 290 225" fill="none" stroke="#455A47" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Extended Arms -->
+  <line x1="100" y1="220" x2="60" y2="225" stroke="#455A47" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- Folded Legs/Heels -->
+  <path d="M 290 225 L 260 225 L 230 200" fill="none" stroke="#567258" stroke-width="14" stroke-linecap="round"/>
+  
+  <!-- Head on ground -->
+  <circle cx="110" cy="210" r="18" fill="#E07A5F"/>
+  
+  <!-- Gentle stretch arc -->
+  <path d="M 120 170 Q 200 150 280 180" fill="none" stroke="#91AD92" stroke-width="3" stroke-dasharray="4 4"/>
+  
+  <text x="200" y="270" font-family="sans-serif" font-size="14" font-weight="600" fill="#567258" text-anchor="middle">Child's Pose</text>
+</svg>
