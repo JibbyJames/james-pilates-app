@@ -39,8 +39,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const isEmailAllowed = (email: string | null): boolean => {
     if (!email) return false;
-    // If no whitelist configured, default to true or require explicit allowed email
-    if (allowedEmails.length === 0) return true;
+    // Enforce strict access: deny if whitelist is empty
+    if (allowedEmails.length === 0) return false;
     return allowedEmails.includes(email.toLowerCase());
   };
 
