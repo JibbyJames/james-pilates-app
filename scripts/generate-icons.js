@@ -1,29 +1,78 @@
 import fs from 'fs';
 import path from 'path';
+import { createCanvas } from 'canvas';
 
-// Minimal 1x1 green/brand PNG buffer
-const minimalPngBuffer = Buffer.from([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
-  0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
-  0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00,
-  0x08, 0x06, 0x00, 0x00, 0x00, 0x5c, 0x72, 0xa8,
-  0x66, 0x00, 0x00, 0x00, 0x09, 0x70, 0x48, 0x59,
-  0x73, 0x00, 0x00, 0x0e, 0xc3, 0x00, 0x00, 0x0e,
-  0xc3, 0x01, 0xc7, 0x6f, 0xa8, 0x64, 0x00, 0x00,
-  0x00, 0x13, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9c,
-  0x63, 0x60, 0x60, 0x60, 0x40, 0x00, 0x00, 0x00,
-  0xff, 0xff, 0x03, 0x00, 0x00, 0x05, 0x00, 0x01,
-  0x0d, 0x0a, 0x2d, 0xb4, 0x00, 0x00, 0x00, 0x00,
-  0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82
-]);
+// Helper function to render a Pilates lotus icon onto a canvas
+function generatePilatesIcon(size) {
+  const canvas = createCanvas(size, size);
+  const ctx = canvas.getContext('2d');
+  const center = size / 2;
+  const scale = size / 512; // Base scale using 512px as standard
 
+  // 1. Background - Soft Sage/Teal Circle
+  ctx.fillStyle = '#E8F1EE'; // Light background container
+  ctx.fillRect(0, 0, size, size);
+
+  ctx.beginPath();
+  ctx.arc(center, center, 220 * scale, 0, Math.PI * 2);
+  ctx.fillStyle = '#2C5E55'; // Dark Pilates Green
+  ctx.fill();
+
+  // 2. Draw Lotus Petals (Pilates/Flexibility Icon)
+  ctx.save();
+  ctx.translate(center, center + 20 * scale);
+  ctx.fillStyle = '#FFFFFF';
+
+  // Center Petal
+  ctx.beginPath();
+  ctx.moveTo(0, -120 * scale);
+  ctx.bezierCurveTo(40 * scale, -60 * scale, 40 * scale, 40 * scale, 0, 80 * scale);
+  ctx.bezierCurveTo(-40 * scale, 40 * scale, -40 * scale, -60 * scale, 0, -120 * scale);
+  ctx.fill();
+
+  // Left Petal
+  ctx.beginPath();
+  ctx.moveTo(0, 80 * scale);
+  ctx.bezierCurveTo(-60 * scale, 40 * scale, -120 * scale, -20 * scale, -110 * scale, -70 * scale);
+  ctx.bezierCurveTo(-60 * scale, -60 * scale, -20 * scale, 0 * scale, 0, 80 * scale);
+  ctx.fill();
+
+  // Right Petal
+  ctx.beginPath();
+  ctx.moveTo(0, 80 * scale);
+  ctx.bezierCurveTo(60 * scale, 40 * scale, 120 * scale, -20 * scale, 110 * scale, -70 * scale);
+  ctx.bezierCurveTo(60 * scale, -60 * scale, 20 * scale, 0 * scale, 0, 80 * scale);
+  ctx.fill();
+
+  // 3. Base Swoosh / Core Balance Line
+  ctx.beginPath();
+  ctx.arc(0, 70 * scale, 90 * scale, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.lineWidth = 12 * scale;
+  ctx.strokeStyle = '#8DAA9D'; // Soft accent green
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  ctx.restore();
+
+  return canvas.toBuffer('image/png');
+}
+
+// Ensure the target directory exists
 const publicDir = path.resolve(process.cwd(), 'public');
 if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true });
 }
 
-['pwa-192x192.png', 'pwa-512x512.png', 'apple-touch-icon.png'].forEach((fileName) => {
+// Icon configurations with exact target dimensions
+const targets = [
+  { fileName: 'pwa-192x192.png', size: 192 },
+  { fileName: 'pwa-512x512.png', size: 512 },
+  { fileName: 'apple-touch-icon.png', size: 180 }
+];
+
+targets.forEach(({ fileName, size }) => {
   const filePath = path.join(publicDir, fileName);
-  fs.writeFileSync(filePath, minimalPngBuffer);
-  console.log(`Created PWA asset: ${fileName}`);
+  const pngBuffer = generatePilatesIcon(size);
+  fs.writeFileSync(filePath, pngBuffer);
+  console.log(`Generated custom ${size}x${size} Pilates icon: ${fileName}`);
 });
