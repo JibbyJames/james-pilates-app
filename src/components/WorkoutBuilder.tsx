@@ -7,7 +7,6 @@ import {
   Trash2,
   Clock,
   Sparkles,
-  RotateCcw,
   Sliders,
   ChevronDown,
   ChevronUp,
@@ -19,14 +18,12 @@ interface WorkoutBuilderProps {
   routine: Routine;
   onUpdateRoutine: (updated: Routine) => void;
   onStartWorkout: () => void;
-  onResetToDefault: () => void;
 }
 
 export const WorkoutBuilder: React.FC<WorkoutBuilderProps> = ({
   routine,
   onUpdateRoutine,
   onStartWorkout,
-  onResetToDefault,
 }) => {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingItemId, setEditingItemId] = useState<string | null>(null);
@@ -125,7 +122,7 @@ export const WorkoutBuilder: React.FC<WorkoutBuilderProps> = ({
       {/* Top Title & Summary Card */}
       <div className="bg-white rounded-3xl p-6 shadow-sm border border-slate-100/80 space-y-4">
         <div className="flex items-start justify-between">
-          <div>
+          <div className="w-full">
             <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full border border-brand-100">
               Workout Routine
             </span>
@@ -137,14 +134,6 @@ export const WorkoutBuilder: React.FC<WorkoutBuilderProps> = ({
               placeholder="Name your workout routine..."
             />
           </div>
-
-          <button
-            onClick={onResetToDefault}
-            className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-xl transition-colors shrink-0"
-            title="Reset to 9 Core Poses Default"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
         </div>
 
         {/* Global Timing Settings Bar */}

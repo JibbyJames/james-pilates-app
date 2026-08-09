@@ -171,7 +171,7 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
 
   // Calculate circular progress
   const progressPercent = stepDuration > 0 ? ((stepDuration - timeLeft) / stepDuration) * 100 : 0;
-  const radius = 120;
+  const radius = 44;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progressPercent / 100) * circumference;
 
@@ -217,14 +217,14 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#FAF8F5] flex flex-col justify-between p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-[#FAF8F5] flex flex-col justify-between p-3 sm:p-4 overflow-hidden select-none">
       {/* Top Navigation & Progress Header */}
-      <div className="max-w-xl mx-auto w-full flex items-center justify-between pt-2">
+      <div className="max-w-xl mx-auto w-full flex items-center justify-between pt-1 sm:pt-2">
         <button
           onClick={onExit}
           className="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 rounded-2xl transition-colors flex items-center space-x-1"
         >
-          <X className="w-6 h-6" />
+          <X className="w-5 h-5 sm:w-6 h-6" />
           <span className="text-xs font-semibold hidden sm:inline">Exit</span>
         </button>
 
@@ -233,12 +233,12 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
           {routine.items.map((_, idx) => (
             <div
               key={idx}
-              className={`h-2 rounded-full transition-all ${
+              className={`h-1.5 sm:h-2 rounded-full transition-all ${
                 idx < currentIndex
-                  ? 'w-4 bg-brand-600'
+                  ? 'w-3 sm:w-4 bg-brand-600'
                   : idx === currentIndex
-                  ? 'w-8 bg-brand-500'
-                  : 'w-2 bg-slate-200'
+                  ? 'w-6 sm:w-8 bg-brand-500'
+                  : 'w-1.5 sm:w-2 bg-slate-200'
               }`}
             />
           ))}
@@ -250,33 +250,33 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
       </div>
 
       {/* Main Center Content */}
-      <div className="max-w-xl mx-auto w-full flex-1 flex flex-col items-center justify-center my-4 space-y-6">
+      <div className="max-w-xl mx-auto w-full flex-1 flex flex-col items-center justify-center my-2 sm:my-3 space-y-3 sm:space-y-4 min-h-0 overflow-hidden">
         {mode === 'rest' ? (
-          <div className="flex flex-col items-center text-center space-y-4 animate-scale-up">
-            <div className="w-20 h-20 rounded-3xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-lg">
-              <Coffee className="w-10 h-10 animate-pulse-subtle" />
+          <div className="flex flex-col items-center text-center space-y-2.5 sm:space-y-3 animate-scale-up shrink-0">
+            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-3xl bg-amber-100 text-amber-700 flex items-center justify-center shadow-lg">
+              <Coffee className="w-7 h-7 sm:w-10 h-10 animate-pulse-subtle" />
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
+              <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-50 px-2.5 py-0.5 sm:py-1 rounded-full border border-amber-200">
                 Rest & Breathe
               </span>
-              <h2 className="text-2xl font-bold text-slate-800 mt-2">Take a Deep Breath</h2>
-              <p className="text-xs text-slate-500 max-w-xs mt-1">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-800 mt-1 sm:mt-2">Take a Deep Breath</h2>
+              <p className="text-[11px] sm:text-xs text-slate-500 max-w-xs mt-0.5 sm:mt-1">
                 Relax your muscles and prepare for the next pose.
               </p>
             </div>
           </div>
         ) : (
-          <div className="flex flex-col items-center text-center space-y-3 w-full animate-fade-in">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-100 px-3 py-1 rounded-full">
+          <div className="flex flex-col items-center text-center space-y-2.5 sm:space-y-3 w-full animate-fade-in shrink-0">
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-100 px-2.5 py-0.5 sm:py-1 rounded-full">
               {currentItem.pose.category}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-800 tracking-tight leading-none">
               {currentItem.pose.name}
             </h2>
 
             {/* Pose SVG Illustration Container */}
-            <div className="w-full max-w-[280px] h-[190px] bg-white rounded-3xl p-3 border border-slate-200/80 shadow-md flex items-center justify-center overflow-hidden">
+            <div className="w-full max-w-[200px] sm:max-w-[240px] md:max-w-[280px] h-[100px] sm:h-[130px] md:h-[160px] bg-white rounded-3xl p-3 border border-slate-200/80 shadow-md flex items-center justify-center overflow-hidden shrink-0">
               <img
                 src={currentItem.pose.imagePath}
                 alt={currentItem.pose.name}
@@ -284,33 +284,33 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
               />
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 max-w-md px-4 line-clamp-2 leading-relaxed">
+            <p className="text-[11px] sm:text-xs md:text-sm text-slate-600 max-w-md px-4 line-clamp-2 leading-tight sm:leading-relaxed">
               {currentItem.pose.description}
             </p>
           </div>
         )}
 
         {/* Circular Countdown Ring Timer */}
-        <div className="relative flex items-center justify-center my-2">
-          <svg className="w-64 h-64 transform -rotate-90">
+        <div className="relative flex items-center justify-center my-1 sm:my-2 shrink-0">
+          <svg viewBox="0 0 100 100" className="w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 transform -rotate-90 shrink-0">
             {/* Background circle */}
             <circle
-              cx="128"
-              cy="128"
+              cx="50"
+              cy="50"
               r={radius}
               className="stroke-slate-200"
-              strokeWidth="12"
+              strokeWidth="8"
               fill="transparent"
             />
             {/* Animated progress circle */}
             <circle
-              cx="128"
-              cy="128"
+              cx="50"
+              cy="50"
               r={radius}
               className={`timer-ring-circle ${
                 mode === 'rest' ? 'stroke-amber-500' : 'stroke-brand-600'
               }`}
-              strokeWidth="12"
+              strokeWidth="8"
               strokeDasharray={circumference}
               strokeDashoffset={strokeDashoffset}
               strokeLinecap="round"
@@ -320,64 +320,64 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
 
           {/* Digital Seconds Display inside circle */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-5xl font-black tracking-tighter text-slate-800 font-mono">
+            <span className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter text-slate-800 font-mono leading-none">
               {timeLeft}
             </span>
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-400 mt-1">
+            <span className="text-[9px] sm:text-[10px] md:text-xs font-bold uppercase tracking-widest text-slate-400 mt-0.5 sm:mt-1">
               {mode === 'rest' ? 'REST' : 'SECONDS'}
             </span>
           </div>
         </div>
 
         {/* Up Next Banner */}
-        <div className="w-full max-w-md bg-white/80 rounded-2xl p-3 border border-slate-200/80 shadow-sm flex items-center justify-between px-4">
-          <div className="flex items-center space-x-2.5">
-            <Sparkles className="w-4 h-4 text-brand-600 shrink-0" />
-            <div>
-              <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
+        <div className="w-full max-w-md bg-white/80 rounded-2xl p-2 sm:p-3 border border-slate-200/80 shadow-sm flex items-center justify-between px-3 sm:px-4 shrink-0">
+          <div className="flex items-center space-x-2 sm:space-x-2.5">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 h-4 text-brand-600 shrink-0" />
+            <div className="text-left">
+              <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
                 Up Next
               </span>
-              <span className="text-xs font-bold text-slate-700">{upNext.title}</span>
+              <span className="text-[11px] sm:text-xs font-bold text-slate-700 line-clamp-1">{upNext.title}</span>
             </div>
           </div>
-          <span className="text-xs font-medium text-slate-500">{upNext.subtitle}</span>
+          <span className="text-[11px] sm:text-xs font-medium text-slate-500 line-clamp-1 shrink-0 ml-2">{upNext.subtitle}</span>
         </div>
       </div>
 
       {/* Playback Controls Bar */}
-      <div className="max-w-xl mx-auto w-full pb-4">
-        <div className="bg-white rounded-3xl p-3 border border-slate-200/80 shadow-lg flex items-center justify-around">
+      <div className="max-w-xl mx-auto w-full pb-1 sm:pb-3 shrink-0">
+        <div className="bg-white rounded-3xl p-1.5 sm:p-2.5 border border-slate-200/80 shadow-lg flex items-center justify-around">
           {/* Previous Button */}
           <button
             onClick={handlePrevious}
-            className="p-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-2xl transition-colors"
+            className="p-2 sm:p-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-2xl transition-colors"
             title="Previous stretch"
           >
-            <SkipBack className="w-6 h-6" />
+            <SkipBack className="w-5 h-5 sm:w-6 h-6" />
           </button>
 
           {/* Play / Pause Main Button */}
           <button
             onClick={togglePausePlay}
-            className={`w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-xl transition-transform active:scale-95 ${
+            className={`w-12 h-12 sm:w-16 h-16 rounded-2xl flex items-center justify-center text-white shadow-xl transition-transform active:scale-95 ${
               mode === 'rest' ? 'bg-amber-600 hover:bg-amber-700' : 'bg-brand-600 hover:bg-brand-700'
             }`}
             title={status === 'running' ? 'Pause workout' : 'Resume workout'}
           >
             {status === 'running' ? (
-              <Pause className="w-8 h-8 fill-current" />
+              <Pause className="w-5 h-5 sm:w-8 h-8 fill-current" />
             ) : (
-              <Play className="w-8 h-8 fill-current ml-1" />
+              <Play className="w-5 h-5 sm:w-8 h-8 fill-current ml-0.5 sm:ml-1" />
             )}
           </button>
 
           {/* Skip / Next Button */}
           <button
             onClick={handleSkip}
-            className="p-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-2xl transition-colors"
+            className="p-2 sm:p-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-2xl transition-colors"
             title="Skip stretch"
           >
-            <SkipForward className="w-6 h-6" />
+            <SkipForward className="w-5 h-5 sm:w-6 h-6" />
           </button>
         </div>
       </div>

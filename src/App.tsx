@@ -5,7 +5,7 @@ import { WorkoutBuilder } from './components/WorkoutBuilder';
 import { ActiveWorkout } from './components/ActiveWorkout';
 import { RoutineLibraryModal } from './components/RoutineLibraryModal';
 import { Routine } from './types';
-import { loadActiveRoutine, saveActiveRoutine, getDefaultRoutine } from './utils/storage';
+import { loadActiveRoutine, saveActiveRoutine } from './utils/storage';
 import { Sparkles, ShieldAlert, LogIn, LogOut, Lock } from 'lucide-react';
 
 export function AppContent() {
@@ -21,11 +21,6 @@ export function AppContent() {
 
   const handleUpdateRoutine = (updated: Routine) => {
     setRoutine(updated);
-  };
-
-  const handleResetToDefault = () => {
-    const defaultRot = getDefaultRoutine();
-    setRoutine(defaultRot);
   };
 
   // Loading state
@@ -125,7 +120,6 @@ export function AppContent() {
               routine={routine}
               onUpdateRoutine={handleUpdateRoutine}
               onStartWorkout={() => setView('active')}
-              onResetToDefault={handleResetToDefault}
             />
           </main>
           <RoutineLibraryModal
