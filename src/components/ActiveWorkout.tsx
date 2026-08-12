@@ -9,9 +9,11 @@ import {
   Trophy,
   Coffee,
   RotateCcw,
+  Sun,
 } from 'lucide-react';
 import { Routine, PlayerMode, PlayerStatus } from '../types';
 import { soundEngine } from '../utils/audio';
+import { useWakeLock } from '../hooks/useWakeLock';
 
 interface ActiveWorkoutProps {
   routine: Routine;
@@ -22,6 +24,9 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
   const [currentIndex, setCurrentIndex] = useState(0);
   const [mode, setMode] = useState<PlayerMode>('pose');
   const [status, setStatus] = useState<PlayerStatus>('running');
+
+  // Keep phone screen awake during active workout session
+  const { isLocked } = useWakeLock(status !== 'completed');
 
   const currentItem = routine.items[currentIndex];
   const initialDuration = currentItem ? currentItem.duration : 45;
@@ -228,20 +233,32 @@ export const ActiveWorkout: React.FC<ActiveWorkoutProps> = ({ routine, onExit })
           <span className="text-xs font-semibold hidden sm:inline">Exit</span>
         </button>
 
-        {/* Progress Pills */}
-        <div className="flex items-center space-x-1">
-          {routine.items.map((_, idx) => (
+        {/* Progress Pills & Screen Awake Status */}
+        <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-1">
+            {routine.items.map((_, idx) => (
+              <div
+                key={idx}
+                className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                  idx < currentIndex
+                    ? 'w-3 sm:w-4 bg-brand-600'
+                    : idx === currentIndex
+                    ? 'w-6 sm:w-8 bg-brand-500'
+                    : 'w-1.5 sm:w-2 bg-slate-200'
+                }`}
+              />
+            ))}
+          </div>
+
+          {isLocked && (
             <div
-              key={idx}
-              className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                idx < currentIndex
-                  ? 'w-3 sm:w-4 bg-brand-600'
-                  : idx === currentIndex
-                  ? 'w-6 sm:w-8 bg-brand-500'
-                  : 'w-1.5 sm:w-2 bg-slate-200'
-              }`}
-            />
-          ))}
+              title="Screen Stay-Awake Active"
+              className="flex items-center space-x-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/80 shadow-2xs"
+            >
+              <Sun className="w-3 h-3 text-emerald-500" />
+              <span className="hidden sm:inline">Screen On</span>
+            </div>
+          )}
         </div>
 
         <div className="text-xs font-bold text-slate-500">
